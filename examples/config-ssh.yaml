@@ -1,0 +1,26 @@
+# Replace the reserved example address, user and key paths before use.
+# Launch from the project root with --config examples/config-ssh.yaml.
+output_dir: ../reports
+baseline_dir: ../baselines
+timeout: 20
+targets:
+  - name: localhost
+    connection: local
+  - name: web-01
+    connection: ssh
+    host: 192.0.2.10
+    user: auditor
+    port: 22
+    identity_file: ~/.ssh/id_ed25519  # optional, remove to use agent/default keys
+    known_hosts_file: ~/.ssh/known_hosts  # optional, OpenSSH default if omitted
+
+# Omitted checks use their built-in settings.
+checks:
+  services:
+    required: [nginx.service]
+  integrity:
+    files:
+      - /etc/passwd
+      - /etc/group
+      - /etc/hosts
+      - /etc/ssh/sshd_config

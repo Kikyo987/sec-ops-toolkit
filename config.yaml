@@ -1,0 +1,44 @@
+# Paths on the controller are relative to this file. Only localhost is enabled.
+# See examples/config-ssh.yaml for an SSH target.
+output_dir: reports
+baseline_dir: baselines
+timeout: 15  # seconds per command
+
+targets:
+  - name: localhost
+    connection: local
+
+checks:
+  ssh:
+    permit_root_login: ["no", "prohibit-password", "without-password"]
+    password_authentication: "no"
+    max_auth_tries: 4
+  password:
+    max_days: 90
+    min_days: 1
+    warn_days: 7
+    min_length: 12
+  firewall: {}
+  services:
+    # Add the exact units your site requires, e.g. [ssh.service, cron.service].
+    required: []
+    # Report runtime state even where the distribution uses different unit names.
+    observed: [ssh.service, sshd.service, cron.service, crond.service, rsyslog.service]
+    forbidden: [telnet.socket, rsh.socket, rlogin.socket]
+  kernel:
+    parameters:
+      kernel.randomize_va_space: 2
+      net.ipv4.conf.all.accept_redirects: 0
+      net.ipv4.conf.all.send_redirects: 0
+      net.ipv4.conf.all.accept_source_route: 0
+  ports: {}
+  logins:
+    paths: [/var/log/secure, /var/log/auth.log]
+    max_lines: 10000
+    top_n: 5
+    warn_at: 10
+  accounts:
+    admin_groups: [sudo, wheel]
+  integrity:
+    # Only list files available on every selected target.
+    files: [/etc/passwd, /etc/group, /etc/hosts]

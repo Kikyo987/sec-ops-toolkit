@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sec Ops Toolkit — Linux security report</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; background:#f3f6f9; color:#182a41; font:16px/1.5 system-ui,sans-serif;
+      overflow-wrap:anywhere}
+main {max-width:1080px; margin:auto; padding:36px 5% 64px; box-sizing:content-box}
+header {background:#152a43; color:white; padding:28px 32px; border-radius:14px 14px 0 0}
+.brand, time, .badge, small {font:600 .82rem/1.6 ui-monospace,monospace}
+.brand {color:#91f2df; letter-spacing:.13em; text-transform:uppercase}
+.brand:before {content:""; display:inline-block; width:.65em; height:.65em;
+               background:currentColor; margin-right:.7em; transform:rotate(45deg)}
+time {color:#c9dbed}
+.row {display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; align-items:center}
+h1,h2,h3,h4,p,dl,dd {margin:0}
+h1 {font-size:clamp(1.75rem,5vw,2.5rem); line-height:1.2; letter-spacing:-.035em; margin:18px 0 6px}
+header p {color:#d2e0ed; font-variant-numeric:tabular-nums}
+.FAIL {--ink:#ae2037; --bg:#ffeaee}
+.WARN {--ink:#8a4907; --bg:#fff2d2}
+.UNKNOWN {--ink:#6345a5; --bg:#f1ebff}
+.PASS {--ink:#076349; --bg:#def8ef}
+.INFO {--ink:#23588e; --bg:#e7f2ff}
+dl {display:flex; flex-wrap:wrap; background:white; padding:12px 0; border-radius:0 0 14px 14px}
+dl div {flex:1 1 96px; color:var(--ink); padding:6px 12px; text-align:center}
+dt,.badge {font-size:.76rem; font-weight:700; letter-spacing:.05em}
+dd {font-size:1.85rem; font-weight:700; font-variant-numeric:tabular-nums}
+.note {font-size:.88rem; color:#52647a; margin:12px 0}
+nav {display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.92rem}
+a {color:#1a577d; text-underline-offset:3px}
+section {scroll-margin-top:1rem}
+h2 {font-size:1.6rem; margin:36px 0 10px; letter-spacing:-.02em}
+small {color:#495f78; margin-left:6px}
+.check {margin-top:20px; background:white; border:1px solid #d7e1eb; border-radius:10px}
+.review {padding:16px 22px}
+.review h2 {margin:0 0 10px; font-size:1.06rem}
+.review a {display:grid; grid-template-columns:6rem minmax(12rem,1fr) minmax(0,1.6fr);
+           gap:8px 16px; padding:6px 0; text-decoration:none; align-items:baseline}
+.review b {font-size:.94rem; text-decoration:underline; font-weight:600}
+.review small {font:inherit; font-size:.89rem; margin:0}
+article:target {outline:2px solid #20688b; scroll-margin-top:1rem; background:#f5fbff}
+h3 {font-size:1.06rem; padding:14px 22px}
+article {border-top:1px solid #e1e8f0; display:grid; grid-template-columns:6rem minmax(0,1fr);
+         padding:16px 22px; gap:8px 16px; align-items:start}
+.badge {padding:3px 6px; text-align:center; border-radius:5px; color:var(--ink); background:var(--bg)}
+pre {font: .88rem/1.6 ui-monospace,monospace; white-space:pre-wrap; margin:4px 0 0; color:#384c65}
+article p {margin-top:8px; font-size:.94rem; color:#31475f; white-space:pre-wrap}
+@media (max-width:580px) {
+  main {padding:16px 4% 32px}
+  header {padding:20px}
+  article,h3 {padding:14px}
+  article {display:block}
+  .review {padding:14px}
+  .review a {grid-template-columns:5.5rem minmax(0,1fr); gap:2px 10px}
+  .review b {grid-column:2}
+  .badge {display:inline-block; margin-bottom:6px}
+}
+@media print {
+  main {padding:0; max-width:none}
+  body,header,.brand,header p,time,.badge {color:black; background:white}
+  header {padding:0}
+  nav {display:none}
+  h2,h3,h4 {break-after:avoid}
+  article {break-inside:avoid; display:block; padding:10px}
+  .badge {padding:0}
+}
+</style></head><body><main>
+<header><div class="row"><span class="brand">Sec Ops Toolkit</span>
+<time>2026-12-26T08:45:33+00:00</time></div>
+<h1>Linux security report</h1><p>1 target · 9 checks · 42 findings</p></header>
+<dl aria-label="Findings by status">
+<div class="FAIL"><dt>FAIL</dt><dd>1</dd></div>
+<div class="WARN"><dt>WARN</dt><dd>4</dd></div>
+<div class="UNKNOWN"><dt>UNKNOWN</dt><dd>0</dd></div>
+<div class="PASS"><dt>PASS</dt><dd>20</dd></div>
+<div class="INFO"><dt>INFO</dt><dd>17</dd></div>
+</dl><p class="note">UNKNOWN means evidence was incomplete. INFO records observations for review.</p>
+<section class="check review"><h2>Review first</h2>
+<a href="#t0c8f2"><span class="badge FAIL">FAIL</span><small>demo-web-01 · File integrity</small><b>/etc/hosts</b></a>
+<a href="#t0c0f3"><span class="badge WARN">WARN</span><small>demo-web-01 · SSH configuration</small><b>MaxAuthTries</b></a>
+<a href="#t0c4f3"><span class="badge WARN">WARN</span><small>demo-web-01 · Kernel parameters</small><b>net.ipv4.conf.all.send_redirects</b></a>
+<a href="#t0c6f1"><span class="badge WARN">WARN</span><small>demo-web-01 · Failed logins</small><b>SSH failure records</b></a>
+<a href="#t0c7f8"><span class="badge WARN">WARN</span><small>demo-web-01 · Accounts and sudo</small><b>Sudoers grant for ops</b></a>
+</section>
+<section id="t0"><h2>demo-web-01 <small>SSH</small></h2>
+<nav aria-label="Checks">
+<a href="#t0c0">SSH configuration</a>
+<a href="#t0c1">Password policy</a>
+<a href="#t0c2">Firewall</a>
+<a href="#t0c3">Critical services</a>
+<a href="#t0c4">Kernel parameters</a>
+<a href="#t0c5">Listening sockets</a>
+<a href="#t0c6">Failed logins</a>
+<a href="#t0c7">Accounts and sudo</a>
+<a href="#t0c8">File integrity</a>
+</nav>
+<section class="check" id="t0c0"><h3>SSH configuration</h3>
+<article><span class="badge PASS">PASS</span><div><h4>PermitRootLogin</h4><pre>no (expected one of no, prohibit-password, without-password) · global settings from sshd -T</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>PermitEmptyPasswords</h4><pre>no (expected no) · global settings from sshd -T</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>PasswordAuthentication</h4><pre>no (expected no) · global settings from sshd -T</pre></div></article>
+<article id="t0c0f3"><span class="badge WARN">WARN</span><div><h4>MaxAuthTries</h4><pre>6 (expected 1 to 4) · global settings from sshd -T</pre><p><strong>Next step</strong> · Review the SSH policy and verify alternate access before changing it.</p></div></article>
+</section>
+<section class="check" id="t0c1"><h3>Password policy</h3>
+<article><span class="badge INFO">INFO</span><div><h4>Password policy scope</h4><pre>login.defs specifies new account defaults. The pwquality main file is checked separately. PAM enforcement, drop-ins and existing account settings may differ.</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>PASS_MAX_DAYS</h4><pre>90 (expected 1 to 90, /etc/login.defs)</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>PASS_MIN_DAYS</h4><pre>1 (expected at least 1, /etc/login.defs)</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>PASS_WARN_AGE</h4><pre>7 (expected at least 7, /etc/login.defs)</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>minlen</h4><pre>12 (expected at least 12, /etc/security/pwquality.conf)</pre></div></article>
+</section>
+<section class="check" id="t0c2"><h3>Firewall</h3>
+<article><span class="badge PASS">PASS</span><div><h4>UFW state</h4><pre>Active. Rule coverage was not evaluated.</pre></div></article>
+</section>
+<section class="check" id="t0c3"><h3>Critical services</h3>
+<article><span class="badge PASS">PASS</span><div><h4>ssh.service (required)</h4><pre>LoadState=loaded, ActiveState=active</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>nginx.service (required)</h4><pre>LoadState=loaded, ActiveState=active</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>telnet.socket (forbidden)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>rsh.socket (forbidden)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>rlogin.socket (forbidden)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>sshd.service (observed)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>cron.service (observed)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>crond.service (observed)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>rsyslog.service (observed)</h4><pre>LoadState=not-found, ActiveState=inactive</pre></div></article>
+</section>
+<section class="check" id="t0c4"><h3>Kernel parameters</h3>
+<article><span class="badge PASS">PASS</span><div><h4>kernel.randomize_va_space</h4><pre>2 (expected 2)</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>net.ipv4.conf.all.accept_redirects</h4><pre>0 (expected 0)</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>net.ipv4.conf.all.accept_source_route</h4><pre>0 (expected 0)</pre></div></article>
+<article id="t0c4f3"><span class="badge WARN">WARN</span><div><h4>net.ipv4.conf.all.send_redirects</h4><pre>1 (expected 0)</pre><p><strong>Next step</strong> · Review the runtime value and persistent sysctl configuration for this host.</p></div></article>
+</section>
+<section class="check" id="t0c5"><h3>Listening sockets</h3>
+<article><span class="badge INFO">INFO</span><div><h4>Local listening endpoints</h4><pre>3 TCP listeners and UDP bindings in total from ss. Process names visible for 3. External reachability is untested.</pre><p><strong>Next step</strong> · Review bindings against the host's intended role.</p></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>TCP 0.0.0.0:22</h4><pre>Processes — sshd. Port name from /etc/services — ssh.</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>TCP [::]:443</h4><pre>Processes — nginx. Port name from /etc/services — https.</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>UDP 127.0.0.53:53</h4><pre>Processes — systemd-resolve. Port name from /etc/services — domain.</pre></div></article>
+</section>
+<section class="check" id="t0c6"><h3>Failed logins</h3>
+<article><span class="badge INFO">INFO</span><div><h4>Authentication log sample</h4><pre>Read 14 lines from /var/log/auth.log with a limit of 10000 lines. SSH and PAM records can describe the same attempt. Counts are separate.</pre></div></article>
+<article id="t0c6f1"><span class="badge WARN">WARN</span><div><h4>SSH failure records</h4><pre>12 matched in sample (warning threshold 10). Most frequent source IPs — 192.0.2.45 (12). Most frequent users — deploy (12).</pre><p><strong>Next step</strong> · Review the log on the host for repeated failures.</p></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>PAM failure records</h4><pre>1 matched in sample (warning threshold 10). Most frequent source IPs — 192.0.2.45 (1). Most frequent users — deploy (1).</pre></div></article>
+</section>
+<section class="check" id="t0c7"><h3>Accounts and sudo</h3>
+<article><span class="badge PASS">PASS</span><div><h4>UID 0 accounts</h4><pre>root</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>Accounts with potentially interactive shells</h4><pre>ops, root</pre><p><strong>Next step</strong> · Verify the need for each shell. Account locks and remote access rules apply separately.</p></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>Local password status</h4><pre>No empty password fields detected.</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>Local group sudo</h4><pre>ops</pre><p><strong>Next step</strong> · Confirm each member needs these privileges. Group membership alone does not imply sudo access.</p></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>Local group wheel</h4><pre>No matching entry in /etc/group.</pre><p><strong>Next step</strong> · Confirm each member needs these privileges. Group membership alone does not imply sudo access.</p></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>Sudoers review scope</h4><pre>Static review of common local grants. Aliases, negations, rule order, host matching and external policies require separate verification.</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>Sudoers grant for root</h4><pre>/etc/sudoers (logical line 1) — ALL commands.</pre></div></article>
+<article><span class="badge INFO">INFO</span><div><h4>Sudoers grant for %sudo</h4><pre>/etc/sudoers (logical line 2) — ALL commands.</pre></div></article>
+<article id="t0c7f8"><span class="badge WARN">WARN</span><div><h4>Sudoers grant for ops</h4><pre>/etc/sudoers.d/ops (logical line 1) — command specification, NOPASSWD.</pre><p><strong>Next step</strong> · Review whether this broad or passwordless rule is needed.</p></div></article>
+</section>
+<section class="check" id="t0c8"><h3>File integrity</h3>
+<article><span class="badge PASS">PASS</span><div><h4>/etc/passwd</h4><pre>SHA-256, mode, UID and GID match the baseline.</pre></div></article>
+<article><span class="badge PASS">PASS</span><div><h4>/etc/group</h4><pre>SHA-256, mode, UID and GID match the baseline.</pre></div></article>
+<article id="t0c8f2"><span class="badge FAIL">FAIL</span><div><h4>/etc/hosts</h4><pre>Changed content (SHA-256).</pre><p><strong>Next step</strong> · Check the change record and compare against a trusted copy.</p></div></article>
+</section>
+</section>
+</main></body></html>

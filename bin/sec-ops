@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Run sec-ops-toolkit directly from a checkout or unpacked archive."""
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 9):
+    sys.exit("sec-ops needs Python 3.9 or newer.")
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.dont_write_bytecode = True
+
+try:
+    from lib.cli import main
+except ModuleNotFoundError as exc:
+    if exc.name != "yaml":
+        raise
+    sys.exit("PyYAML is missing. Run python3 -m pip install -r requirements.txt in the project.")
+sys.exit(main())
